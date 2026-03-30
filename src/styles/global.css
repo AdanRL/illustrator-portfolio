@@ -1,6 +1,30 @@
 @import "tailwindcss";
 
 @layer components {
+
+  /* Triángulo negro (el borde exterior del pico) */
+  .comic-tail:before {
+    content: '';
+    position: absolute;
+    top: 50%;               /* Lo centramos verticalmente */
+    right: -24px;           /* Lo sacamos fuera de la caja por la derecha */
+    transform: translateY(-50%); /* Ajuste exacto al centro */
+    border-width: 12px 0 12px 24px; /* Cambiamos las medidas para rotar el triángulo */
+    border-style: solid;
+    border-color: transparent transparent transparent #000; /* Color a la izquierda, el resto transparente */
+  }
+
+  /* Triángulo blanco apuntando a la derecha */
+  .comic-tail:after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -18px;           /* Un poco menos salido que el negro */
+    transform: translateY(-50%);
+    border-width: 10px 0 10px 20px;
+    border-style: solid;
+    border-color: transparent transparent transparent #EDCF66 ; 
+  }
   .nav-link {
     @apply relative text-gray-500 hover:text-[#E87A9E] transition-colors duration-500 font-medium;
   }

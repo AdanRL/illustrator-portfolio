@@ -1,35 +1,21 @@
 ---
 import Image from "astro/components/Image.astro";
+import ComicStrip from "./ComicStrip.astro";
 
 import logo from "../assets/header-logo.png"
 import headerImage from "../assets/header2.png"
 ---
 
 <header class="w-full  h-dvh 2xl:h-2/3 pt-6 flex flex-col" >
-  <div class= "w-full  h-1/2 landscape:h-1/2 sm:h-1/2 md:h-1/2">
-    <Image src={logo} loading="eager" fetchpriority="high" alt="Logo de mila ilustra" class="w-full h-full object-contain"/>
-  </div>
-  <div class="w-full  h-1/2 landscape:h-1/2 sm:h-1/2 md:h-1/2 flex flex-row justify-center">
-    <div class="w-1/2  h-full px-6 py-6 rounded-3xl shadow-md bg-amber-300">
-      Lorem ipsum dolor sit amet consectetur adipiscing elit iaculis dapibus, 
-      hac rhoncus senectus donec odio aptent facilisi morbi neque, 
-      tristique non nostra aliquam pellentesque vel risus quam. 
-    </div>
-    <div class="w-1/2  h-full ">
-      <Image src={headerImage} loading="eager" fetchpriority="high" alt="Imagen de cabecera" class="w-full h-full object-contain"/>
-    </div>
-  </div>
-
+	<div class= "w-full  h-1/2 landscape:h-1/2 sm:h-1/2 md:h-1/2">
+    	<Image src={logo} loading="eager" fetchpriority="high" alt="Logo de mila ilustra" class="w-full h-full object-contain"/>
+	</div>
+  	<div class="w-full  h-1/2 landscape:h-1/2 sm:h-1/2 md:h-1/2 flex flex-row justify-center">
+    	<ComicStrip />
+    	<div class="w-1/2  h-full ">
+      	<Image src={headerImage} loading="eager" fetchpriority="high" alt="Imagen de cabecera" class="w-full h-full object-contain"/>
+    	</div>
+	</div>
 </header>
 
-<!-- <header class="flex flex-col items-center w-full pt-6 h-auto sm:h-96 bg-amber-200" >
-  <div class="flex items-center justify-center w-full h-24 sm:h-36 md:h-56 lg:h-80 xl:h-96">
-    <img src="/header-logo.png" alt="mila ilustra logo" class="w-full h-full object-contain">
-  </div>
-  <div class="flex flex-row items-center justify-center w-full h-4/5  sm:h-36 md:h-56 lg:h-1/2 xl:h-96gap-5">
-      <div class="bg-[#EDCF66] text-black font-medium text-lg px-6 py-6 rounded-3xl shadow-md">
-        Bienvenido a mi portfolio
-      </div>
-      <img src="/header2.png" alt="Imagen de cabecera" class="h-64 md:h-full w-auto object-contain">
-  </div>
-</header> -->
+
