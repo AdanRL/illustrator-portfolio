@@ -1,0 +1,29 @@
+---
+import Image from "astro/components/Image.astro";
+import AvatarImg from "../assets/header/header2.png"
+
+interface AvatarProps {
+	width: number;
+  	height: number;
+}
+---
+    <div class="position-relative flex justify-center flex-wrap">
+		<div class="avatar-box-decoration">
+			<div class="avatar-circle-decoration">
+				<Image 
+				src={AvatarImg} 
+				alt="Avatar base" 
+				class="avatar-image"
+				loading="eager" 
+				fetchpriority="high"
+				/>
+			</div>
+			<Image 
+				src={AvatarImg} 
+				alt="Avatar base" 
+				class="avatar-image"
+				loading="eager" 
+				fetchpriority="high"
+			/>
+		</div>
+	</div>

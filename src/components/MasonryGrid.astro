@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+
+
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/main/*.{jpeg,avif,jpg,png,gif,webp}', { eager: true });
+const imageList = Object.values(images)
+---
+<div class="masonry-grid max-w-7xl mx-auto gap-4 space-y-4 p-4 columns-1 sm:columns-2 md:columns-3 lg:columns-3 xl:columns-4">
+    {imageList.map((item) => (
+        <div class="break-inside-avoid mb-4">
+            <Image
+                src={item.default}
+                alt="Masonry item"
+                inferSize
+                loading="lazy"
+                class="w-full h-auto  rounded-lg shadow-md"
+            />
+        </div>
+    ))} 
+
+
+            <!-- <Card
+                src={item.default}
+                alt="Masonry item"
+                class="w-full h-auto  rounded-lg shadow-md"
+            /> -->

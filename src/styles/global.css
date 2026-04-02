@@ -1,49 +1,97 @@
 @import "tailwindcss";
 
 @layer components {
+    .avatar-container {
+        position: relative;
+        display:flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .avatar-box-decoration {
+        position: relative;
+        width:  200px;
+        height: 230px;
+        background:  transparent;
+        overflow: hidden;
+    }
 
-  /* Triángulo negro (el borde exterior del pico) */
-  .comic-tail:before {
-    content: '';
-    position: absolute;
-    top: 50%;               /* Lo centramos verticalmente */
-    right: -24px;           /* Lo sacamos fuera de la caja por la derecha */
-    transform: translateY(-50%); /* Ajuste exacto al centro */
-    border-width: 12px 0 12px 24px; /* Cambiamos las medidas para rotar el triángulo */
-    border-style: solid;
-    border-color: transparent transparent transparent #000; /* Color a la izquierda, el resto transparente */
-  }
+    .avatar-box-decoration::before {
+        content: '';
+        position: absolute;
+        bottom:  0;
+        left:  0;
+        width: 200px;
+        height:  230px;
+        border-radius: 50%;
+        box-shadow:  0 100px 0 40px #fff;
+    }
 
-  /* Triángulo blanco apuntando a la derecha */
-  .comic-tail:after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    right: -18px;           /* Un poco menos salido que el negro */
-    transform: translateY(-50%);
-    border-width: 10px 0 10px 20px;
-    border-style: solid;
-    border-color: transparent transparent transparent #EDCF66 ; 
-  }
-  .nav-link {
-    @apply relative text-gray-500 hover:text-[#E87A9E] transition-colors duration-500 font-medium;
-  }
+    .avatar-box-decoration::after{
+        content: '';
+        position: absolute;
+        bottom:  0;
+        left:  0;
+        width: 200px;
+        height: 200px;
+        box-sizing: border-box;
+        border-radius: 50%;
+        border: 6px solid transparent;
+        border-bottom: 6px solid #d372c9;
+    }
 
-  .nav-link::after {
+    .avatar-circle-decoration {
+        position: absolute;
+        bottom:  0;
+        left:  0;
+        width:  200px;
+        height: 200px;
+        background-color: #E87A9E;
+        overflow: hidden;
+        border: 6px solid #d372c9;
+        border-radius: 50%;
+    }
+
+    .avatar-image {
+        position: absolute;
+        bottom:  0;
+        left:  50%;
+        transform: translateX(-50%);
+        height: 230px;
+    }
+    .nav-link {
+    position: relative;    
+    color: #6b7280;          
+    font-weight: 500;          
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 500ms;
+    }
+
+    .nav-link:hover {
+    color: #E87A9E;
+    }
+    .nav-link::after {
     content: "";
-    @apply absolute bottom-0 left-0 w-full h-px bg-[#E87A9E] scale-x-0 origin-bottom-right transition-transform duration-500 ease-out;
-  }
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #E87A9E;
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.5s ease-out; 
+    }
 
-  .nav-link:hover::after {
-    @apply scale-x-100 origin-bottom-left;
-  }
+    .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+    }
+
 }
 @layer base {
   body {
-    /* Color de papel (blanco roto) */
-    @apply bg-[#fdfdfd];
-
-    /* Cuadrícula de libreta */
+    background-color: #fdfdfd;
     background-image:
       linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
       linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
